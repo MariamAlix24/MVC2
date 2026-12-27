@@ -1,0 +1,19 @@
+﻿namespace MVC2.Entities
+{
+    using System.ComponentModel.DataAnnotations.Schema;
+    public class Membership : BaseEntity
+    {
+        public int MemberId { get; set; }
+        public Member Member { get; set; } = default!;
+        public int PlanId { get; set; }
+        public Plan Plan { get; set; } = default!;
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        [NotMapped]
+        public string Status => StartDate > DateTime.Now ? "Upcoming"
+                             : StartDate < DateTime.Now && EndDate > DateTime.Now ? "Ongoing"
+                             : "Expired";
+        [NotMapped]
+        public bool IsActive => StartDate < DateTime.Now && EndDate > DateTime.Now;
+    }
+}
