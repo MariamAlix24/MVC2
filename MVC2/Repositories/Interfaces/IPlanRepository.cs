@@ -5,5 +5,6 @@
     {
         Task<IEnumerable<Plan>> GetAllPlansAsync(bool tracking = false, CancellationToken ct = default);
         Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default);
+        Task<int> UpdateAsync(CancellationToken ct = default);
     }
 }
